@@ -221,6 +221,17 @@
 
     a:hover { text-decoration: underline; }
 
+    /* ---------- CASSETTE PLAYER ---------- */
+    .fixed-cassetteplayer {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 500px;
+      height: 600px;
+      frameborder: 0px;
+      z-index: 1000;
+    }
+    
     /* ---------- TERMINAL ---------- */
     .terminal {
       background: var(--terminal);
@@ -270,6 +281,11 @@
 </head>
 
 <body>
+    <!-- Widget Name: Cassette Player Widget -->
+    <!-- Widget Author: Warren Woodhouse -->
+    <!-- Widget Documentation: https://warrenwoodhouse.github.io/audioplayers/cassetteplayer/embed -->
+  <iframe class="fixed-cassetteplayer" src="https://warrenwoodhouse.github.io/audioplayers/cassetteplayer" allowtransparency="true" frameborder="0" width="500" height="600"></iframe>
+<p><small>Cassette Player by <a href="https://warrenwoodhouse.blogspot.com/codes">T-Codes</a> on <a href="https://warrenwoodhouse.blogspot.com/">Warren Woodhouse</a>.</small></p>
     <div class="container">
 
     <!-- HERO -->
