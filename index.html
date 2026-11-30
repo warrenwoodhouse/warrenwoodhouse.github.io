@@ -295,7 +295,134 @@
         <a href="https://github.com/warrenwoodhouse?tab=overview&#:~:text=Contribution%20activity" target="_blank">CLICK HERE</a> to see my Contributions this year.<br />
         <a href="https://github.com/warrenwoodhouse/maps/commits" target="_blank"><img alt="GitHub Commits Badge" src="https://img.shields.io/github/commit-activity/t/warrenwoodhouse/maps?style=for-the-badge&logo=github&labelColor=ff0000&color=grey"></a><br />
         <a href="https://github.com/warrenwoodhouse/colourchart/commits" target="_blank"><img alt="GitHub Commits Badge" src="https://img.shields.io/github/commit-activity/t/warrenwoodhouse/colourchart?style=for-the-badge&logo=github&labelColor=ff0000&color=grey"></a><br />
-        <a href="https://github.com/warrenwoodhouse/bloggertemplates/commits" target="_blank"><img alt="GitHub Commits Badge" src="https://img.shields.io/github/commit-activity/t/warrenwoodhouse/bloggertemplates?style=for-the-badge&logo=github&labelColor=ff0000&color=grey"></a>
+        <a href="https://github.com/warrenwoodhouse/bloggertemplates/commits" target="_blank"><img alt="GitHub Commits Badge" src="https://img.shields.io/github/commit-activity/t/warrenwoodhouse/bloggertemplates?style=for-the-badge&logo=github&labelColor=ff0000&color=grey"></a><br />
+        <div id="commits"></div>
+        <!-- GitHub Commits Widget -->
+        <!-- Author: Warren Woodhouse (T-Codes) - warrenwoodhouse.blogspot.com -->
+        <!-- Documentation URL: warrenwoodhouse.github.io/githubcommits -->
+        <div id="github-commits-widget-warrenwoodhouse-79yx4n"></div>
+      <script>
+        (function() {
+          const widgetId = "github-commits-widget-warrenwoodhouse-79yx4n";
+          const config = {"username":"warrenwoodhouse","limit":10,"themeKey":"warrenwoodhouse","showAvatar":true,"showRepo":true,"showTime":true,"platform":"generic"};
+          const themes = {
+    "github-dark": { bg: "#0d1117", cardBg: "#161b22", border: "#30363d", text: "#c9d1d9", mutedText: "#8b949e", accent: "#58a6ff", badgeBg: "#21262d", badgeText: "#58a6ff" },
+    "github-light": { bg: "#ffffff", cardBg: "#f6f8fa", border: "#d0d7de", text: "#24292f", mutedText: "#57606a", accent: "#0969da", badgeBg: "#ddf4ff", badgeText: "#0969da" },
+    "midnight": { bg: "#111122", cardBg: "#1a1a2e", border: "#2a2a40", text: "#e2e2f0", mutedText: "#9494b8", accent: "#a855f7", badgeBg: "#2d1b4e", badgeText: "#d8b4fe" },
+    "cyberpunk": { bg: "#05050a", cardBg: "#0f0f1a", border: "#ff005544", text: "#00ffcc", mutedText: "#8888aa", accent: "#ff0055", badgeBg: "#ff005522", badgeText: "#ff0055" },
+    "warrenwoodhouse": { bg: "#ffffff", cardBg: "#ffffff", border: "#ff0000", text: "#000000", mutedText: "#060606", accent: "#cd0000", badgeBg: "#ff0000", badgeText: "#000000" }
+          };
+          function escapeHtml(value) {
+            return String(value ?? "")
+              .replace(/&/g, "&amp;")
+              .replace(/</g, "&lt;")
+              .replace(/>/g, "&gt;")
+              .replace(/"/g, "&quot;")
+              .replace(/'/g, "&#039;");
+          }
+
+  function normalizeCommitMessage(message) {
+    return String(message || "").split("\n")[0].trim() || "Update";
+  }
+
+  function timeAgo(dateString) {
+    const date = new Date(dateString);
+    const now = new Date();
+    const seconds = Math.floor((now - date) / 1000);
+    if (Number.isNaN(seconds)) return "Just now";
+
+    let interval = seconds / 31536000;
+    if (interval > 1) return Math.floor(interval) + "y ago";
+    interval = seconds / 2592000;
+    if (interval > 1) return Math.floor(interval) + "mo ago";
+    interval = seconds / 86400;
+    if (interval > 1) return Math.floor(interval) + "d ago";
+    interval = seconds / 3600;
+    if (interval > 1) return Math.floor(interval) + "h ago";
+    interval = seconds / 60;
+    if (interval > 1) return Math.floor(interval) + "m ago";
+    return "Just now";
+  }
+
+  async function loadWidget() {
+    const container = document.getElementById(widgetId);
+    if (!container) return;
+    const t = themes[config.themeKey] || themes["warrenwoodhouse"];
+
+    try {
+      const res = await fetch("https://api.github.com/users/" + config.username + "/events/public?per_page=100", {
+        headers: { Accept: "application/vnd.github.v3+json" }
+      });
+
+      if (!res.ok) throw new Error("GitHub API error");
+      const events = await res.json();
+      const commits = [];
+
+      for (const event of Array.isArray(events) ? events : []) {
+        if (event.type !== "PushEvent" || !event.payload || !Array.isArray(event.payload.commits)) continue;
+        const repoName = event.repo && event.repo.name ? event.repo.name : "";
+        for (const commit of event.payload.commits) {
+          if (!repoName || !commit || !commit.sha) continue;
+          commits.push({
+            repo: repoName,
+            message: normalizeCommitMessage(commit.message),
+            date: event.created_at || new Date().toISOString(),
+            sha: String(commit.sha).substring(0, 7),
+            url: "https://github.com/" + repoName + "/commit/" + commit.sha
+          });
+          if (commits.length >= config.limit) break;
+        }
+        if (commits.length >= config.limit) break;
+      }
+
+      if (commits.length === 0) {
+        container.innerHTML = '<div style="padding:12px;background:' + t.cardBg + ';color:' + t.mutedText + ';border-radius:8px;font-size:12px;text-align:center;">No recent commits found for @' + config.username + '.</div>';
+        return;
+      }
+
+      let html = '<div style="background-color: ' + t.cardBg + '; border: 1px solid ' + t.border + '; border-radius: 12px; padding: 16px; font-family: Inter, sans-serif; color: ' + t.text + '; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.25); width: 100%;">';
+
+      if (config.showAvatar) {
+        html += '<div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid ' + t.border + ';">' +
+          '<div style="display: flex; align-items: center; gap: 10px;">' +
+          '<img src="https://github.com/' + config.username + '.png" alt="' + config.username + '" style="width: 36px; height: 36px; border-radius: 50%; border: 1px solid ' + t.border + ';" onerror="this.src='https://placehold.co/40x40/333/fff?text=GH'">' +
+          '<div><div style="font-weight: 600; font-size: 14px; color: ' + t.text + ';">@' + config.username + '</div><div style="font-size: 11px; color: ' + t.mutedText + ';">Latest GitHub Activity</div></div>' +
+          '</div>' +
+          '<a href="https://github.com/' + config.username + '" target="_blank" rel="noopener noreferrer" style="font-size: 12px; color: ' + t.accent + '; text-decoration: none; font-weight: 500;">Follow &rarr;</a>' +
+          '</div>';
+      }
+
+      html += '<div style="display: flex; flex-direction: column; gap: 10px;">';
+      commits.forEach((c) => {
+        const cleanMsg = escapeHtml(normalizeCommitMessage(c.message));
+        const repoLabel = escapeHtml(c.repo || '');
+        html += '<div style="padding: 10px; background-color: ' + t.bg + '; border: 1px solid ' + t.border + '; border-radius: 8px; font-size: 12px;">';
+        if (config.showRepo) {
+          html += '<div style="margin-bottom: 4px;">' +
+            '<a href="https://github.com/' + repoLabel + '" target="_blank" rel="noopener noreferrer" style="background-color: ' + t.badgeBg + '; color: ' + t.badgeText + '; padding: 2px 6px; border-radius: 4px; font-size: 10px; text-decoration: none; display: inline-block;">' + repoLabel + '</a>' +
+            '</div>';
+        }
+        html += '<div style="color: ' + t.text + '; font-weight: 500; line-height: 1.4; margin-bottom: 4px; word-break: break-word;">' +
+          '<a href="' + c.url + '" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">' + cleanMsg + '</a>' +
+          '</div>';
+        if (config.showTime) {
+          html += '<div style="display: flex; justify-content: space-between; align-items: center; font-size: 10px; color: ' + t.mutedText + '; margin-top: 4px; gap: 8px;">' +
+            '<span>' + escapeHtml(c.sha || '') + '</span><span>' + timeAgo(c.date) + '</span>' +
+            '</div>';
+        }
+        html += '</div>';
+      });
+      html += '</div></div>';
+      container.innerHTML = html;
+    } catch (e) {
+      container.innerHTML = '<div style="padding:12px;background:' + t.cardBg + ';color:' + t.mutedText + ';border-radius:8px;font-size:12px;text-align:center;">Unable to load GitHub activity.</div>';
+    }
+  }
+
+  loadWidget();
+})();
+</script>
+      <sub>Widget made using <a href="https://warrenwoodhouse.github.io/githubcommits" target="_blank">GitHub Commits Plugin</a> by <a href="https://warrenwoodhouse.github.io/" target="_blank">Warren Woodhouse</a></sub>
       </p>
     </section>
 
